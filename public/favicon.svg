@@ -1,4 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="2" fill="#2849d8"/>
-  <text x="32" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#f7f8fc">SH</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">MSH portfolio mark</title>
+  <rect width="64" height="64" rx="13" fill="#0c1411"/>
+  <rect x="1" y="1" width="62" height="62" rx="12" fill="none" stroke="#315d47" stroke-width="1.5"/>
+  <text x="32" y="37" text-anchor="middle" fill="#edf4ef" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" letter-spacing="-1.7">MSH</text>
+  <path d="M22 46h15" fill="none" stroke="#83c9a7" stroke-width="2" stroke-linecap="round"/>
+  <path d="M37 46h6l4-4" fill="none" stroke="#83c9a7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="49" cy="40" r="2.5" fill="#83c9a7"/>
 </svg>
