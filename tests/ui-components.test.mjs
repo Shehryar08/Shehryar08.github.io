@@ -1,3 +1,4 @@
+
 import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
@@ -35,17 +36,15 @@ async function readCssTree(directory) {
   return contents.join("\n");
 }
 
-test("emits the catalog's animation and scrolling utilities", async () => {
+test("emits the portfolio's responsive and accessible animation styles", async () => {
   const css = await readCssTree(path.join(root, "dist"));
 
-  assert.match(css, /--tw-enter-opacity/);
-  assert.match(css, /scrollbar-width:\s*thin/);
-  assert.match(css, /scrollbar-width:\s*none/);
-  assert.match(css, /scrollbar-gutter:\s*stable/);
-  assert.match(css, /scroll-fade-reveal-b/);
-  assert.match(css, /mask-image:/);
-  assert.match(css, /tw-shimmer/);
+  assert.match(css, /intro-revealing/);
+  assert.match(css, /portfolio-quick-reveal/);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
+  assert.match(css, /scroll-behavior:\s*auto/);
+  assert.match(css, /(?:max-width:\s*900px|width\s*<=\s*900px)/);
+  assert.match(css, /(?:max-width:\s*640px|width\s*<=\s*640px)/);
 });
 
 test("forwards progress semantics to the primitive", async () => {

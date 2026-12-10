@@ -1,0 +1,66 @@
+/* Liquid-glass navigation for the current .topbar markup. */
+.topbar {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1000 !important;
+  isolation: isolate;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, .30) !important;
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, .25), transparent 34%),
+    linear-gradient(180deg, rgba(255, 255, 255, .13), transparent 72%),
+    rgba(var(--page-rgb), .48) !important;
+  box-shadow: 0 12px 34px rgba(13, 30, 20, .10),
+    inset 0 1px 0 rgba(255, 255, 255, .48),
+    inset 0 -1px 0 rgba(45, 80, 57, .10) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(175%) !important;
+  backdrop-filter: blur(28px) saturate(175%) !important;
+  transition: transform 420ms cubic-bezier(.22, 1, .36, 1), opacity 260ms ease, box-shadow 260ms ease !important;
+  will-change: transform, opacity;
+}
+html[data-theme="dark"] .topbar {
+  border-bottom-color: rgba(190, 225, 202, .18) !important;
+  background: linear-gradient(115deg, rgba(255,255,255,.10), transparent 38%),
+    linear-gradient(180deg, rgba(255,255,255,.055), transparent 72%),
+    rgba(9, 18, 13, .57) !important;
+  box-shadow: 0 14px 42px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.17),
+    inset 0 -1px 0 rgba(130,190,150,.10) !important;
+}
+.topbar.topbar-hidden { opacity: 0; transform: translate3d(0, calc(-100% - 12px), 0); pointer-events: none; }
+.topbar.is-menu-open { opacity: 1; transform: translate3d(0,0,0); pointer-events: auto; }
+.topbar .brand, .topbar .navigation, .topbar .topbar-actions { position: relative; z-index: 2; }
+.topbar .mode-button, .topbar .menu-toggle {
+  border-color: rgba(110,150,124,.34) !important;
+  background: rgba(255,255,255,.16) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.34);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  backdrop-filter: blur(12px) saturate(150%);
+}
+html[data-theme="dark"] .topbar .mode-button, html[data-theme="dark"] .topbar .menu-toggle {
+  border-color: rgba(170,210,184,.24) !important;
+  background: rgba(255,255,255,.07) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12);
+}
+@media (max-width: 860px) {
+  .topbar { grid-template-columns: minmax(0,1fr) auto !important; min-height: 68px !important; padding-inline: 18px !important; overflow: visible !important; }
+  .topbar .topbar-actions { grid-column: 2 !important; grid-row: 1 !important; z-index: 4; }
+  .topbar .navigation {
+    position: absolute !important; top: calc(100% + 9px) !important; right: 12px !important; left: 12px !important;
+    z-index: 5 !important; display: none !important; width: auto !important; max-height: min(70vh,440px);
+    overflow-y: auto; flex-direction: column !important; align-items: stretch !important; gap: 3px !important;
+    padding: 10px !important; border: 1px solid rgba(255,255,255,.48) !important; border-radius: 18px !important;
+    background: linear-gradient(135deg,rgba(255,255,255,.28),transparent 58%), rgba(var(--page-rgb),.72) !important;
+    box-shadow: 0 20px 48px rgba(10,25,16,.20), inset 0 1px 0 rgba(255,255,255,.48), inset 0 -1px 0 rgba(30,65,42,.10) !important;
+    -webkit-backdrop-filter: blur(30px) saturate(180%) !important; backdrop-filter: blur(30px) saturate(180%) !important;
+    visibility: hidden; opacity: 0; transform: translateY(-7px); pointer-events: none;
+    transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease !important;
+  }
+  .topbar .navigation.is-open { display: flex !important; visibility: visible !important; opacity: 1 !important; transform: translateY(0) !important; pointer-events: auto !important; }
+  .topbar .navigation a { min-height: 46px; padding: 12px 13px !important; border: 0 !important; border-radius: 10px; color: var(--ink) !important; }
+  .topbar .navigation a:hover, .topbar .navigation a.is-active { background: rgba(116,166,132,.15); }
+  html[data-theme="dark"] .topbar .navigation {
+    border-color: rgba(190,225,202,.22) !important;
+    background: linear-gradient(135deg,rgba(255,255,255,.10),transparent 58%), rgba(10,20,15,.78) !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) { .topbar, .topbar .navigation { transition-duration: .01ms !important; } }
