@@ -12,14 +12,6 @@
 
 # MSH<span style="color:#83c9a7">.</span>
 
-### MIAN SHEHRYAR HASSAN
-
-**COMPUTER SCIENCE · SOFTWARE · SYSTEMS**
-
-Independent thinking. Intentional building.
-
-Computer Science student at the University of Trento, exploring software development, dependable systems and software quality.
-
 [**EXPLORE PORTFOLIO ↗**](https://shehryar08.github.io)
 
 [GitHub](https://github.com/Shehryar08) · [LinkedIn](https://www.linkedin.com/in/mian-shehryar-hassan-60477a207/)
