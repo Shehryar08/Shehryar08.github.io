@@ -16,6 +16,7 @@
 
 [GitHub](https://github.com/Shehryar08) · [LinkedIn](https://www.linkedin.com/in/mian-shehryar-hassan-60477a207/)
 
+</div>
 ---
 
 ## 01 / ABOUT
