@@ -434,7 +434,7 @@ export default function HeroScene() {
   );
   const [isVisible, setIsVisible] = useState(false);
   const sceneRef = useRef<HTMLDivElement>(null);
-  const mobile = typeof window !== "undefined" && window.matchMedia("(max-width: 760px)").matches;
+  const mobile = typeof window !== "undefined" && window.matchMedia("(max-width: 860px), (pointer: coarse)").matches;
 
   useEffect(() => {
     const element = sceneRef.current;
@@ -456,7 +456,7 @@ export default function HeroScene() {
       <div className="hero-scene-glow" aria-hidden="true" />
 
       <Canvas
-        frameloop={isVisible ? "always" : "never"}
+        frameloop={isVisible ? (mobile ? "demand" : "always") : "never"}
         dpr={mobile ? 1 : [1, 1.35]}
         camera={{ position: [0, 0, 5.2], fov: 42 }}
         gl={{ alpha: true, antialias: true, powerPreference: "low-power" }}

@@ -1976,3 +1976,21 @@ html:not([data-theme="dark"]) body {
     height: 46px;
   }
 }
+
+
+/* Scroll performance refinement: native anchor scrolling and lighter mobile compositing. */
+.section-space {
+  scroll-margin-top: 0;
+}
+
+@media (max-width: 860px), (pointer: coarse) {
+  .particle-field {
+    opacity: .34 !important;
+  }
+
+  header.topbar,
+  header.topbar .navigation {
+    -webkit-backdrop-filter: blur(12px) saturate(1.2) !important;
+    backdrop-filter: blur(12px) saturate(1.2) !important;
+  }
+}

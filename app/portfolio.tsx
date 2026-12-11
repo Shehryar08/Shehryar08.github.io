@@ -260,32 +260,6 @@ export default function Portfolio() {
 
   const closeMenu = () => setMenuOpen(false);
 
-  const scrollToSection = (event: { preventDefault: () => void }, sectionId: string) => {
-    event.preventDefault();
-    const target = document.getElementById(sectionId);
-    if (!target) return;
-
-    const destination = Math.max(0, target.getBoundingClientRect().top + window.scrollY - 92);
-    const start = window.scrollY;
-    const distance = destination - start;
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || Math.abs(distance) < 3) {
-      window.scrollTo(0, destination);
-      return;
-    }
-
-    const duration = Math.min(680, Math.max(420, Math.abs(distance) * 0.42));
-    let startedAt: number | undefined;
-    const animateScroll = (now: number) => {
-      if (startedAt === undefined) startedAt = now;
-      const progress = Math.min(1, (now - startedAt) / duration);
-      const eased = 1 - Math.pow(1 - progress, 4);
-      window.scrollTo(0, start + distance * eased);
-      if (progress < 1) window.requestAnimationFrame(animateScroll);
-    };
-    window.requestAnimationFrame(animateScroll);
-  };
-
   useEffect(() => {
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -375,7 +349,7 @@ export default function Portfolio() {
         </a>
         <nav id="main-navigation" className={menuOpen ? "navigation is-open" : "navigation"} aria-label="Main navigation">
           {navItems.map((item) => (
-            <a key={item.href} href={item.href} onClick={(event) => { closeMenu(); scrollToSection(event, item.href.slice(1)); }}
+            <a key={item.href} href={item.href} onClick={closeMenu}
               className={activeSection === item.href.slice(1) ? "is-active" : undefined}
               aria-current={activeSection === item.href.slice(1) ? "location" : undefined}>
               {item.label}
@@ -404,7 +378,6 @@ export default function Portfolio() {
           {navItems.map((item, index) => (
             <a key={item.href} href={item.href}
               className={activeSection === item.href.slice(1) ? "is-active" : undefined}
-              onClick={(event) => scrollToSection(event, item.href.slice(1))}
               aria-label={`Go to ${item.label}`}
               aria-current={activeSection === item.href.slice(1) ? "location" : undefined}>
               <span className="section-rail-number">0{index + 1}</span>
@@ -423,7 +396,7 @@ export default function Portfolio() {
             <p className="obsidian-lede">I build software with structure, curiosity and intent.</p>
             <p className="obsidian-support">Computer Science student at the University of Trento, exploring software development, dependable systems and the details that make digital experiences work.</p>
             <div className="obsidian-actions">
-              <a className="obsidian-button obsidian-button-primary" href="#work" onClick={(event) => scrollToSection(event, "work")}>Explore selected work </a>
+              <a className="obsidian-button obsidian-button-primary" href="#work">Explore selected work </a>
               <a className="obsidian-button obsidian-button-quiet" href="/Mian_Shehryar_Hassan_CV.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
             </div>
             <div className="obsidian-meta">
@@ -453,7 +426,7 @@ export default function Portfolio() {
         </div>
         <div className="hero-bottomline">
           <span>INDEPENDENT THINKING. INTENTIONAL BUILDING.</span>
-          <a href="#work" onClick={(event) => scrollToSection(event, "work")}>SCROLL TO EXPLORE <b aria-hidden="true">↓</b></a>
+          <a href="#work">SCROLL TO EXPLORE <b aria-hidden="true">↓</b></a>
         </div>
       </section>
 

@@ -30,8 +30,8 @@ function ParticleCloud({ theme }: { theme: "light" | "dark" }) {
   );
 
   const geometry = useMemo(() => {
-    const mobile = typeof window !== "undefined" && window.matchMedia("(max-width: 760px)").matches;
-    const count = mobile ? 420 : 1450;
+    const mobile = typeof window !== "undefined" && window.matchMedia("(max-width: 860px), (pointer: coarse)").matches;
+    const count = mobile ? 220 : 1450;
     const positions = new Float32Array(count * 3);
     const sizes = new Float32Array(count);
     const phases = new Float32Array(count);
@@ -158,7 +158,7 @@ function ParticleCloud({ theme }: { theme: "light" | "dark" }) {
 export default function ParticleField() {
   const theme = useSyncExternalStore(subscribeToTheme, getThemeSnapshot, getServerThemeSnapshot);
   const [pageVisible, setPageVisible] = useState(true);
-  const mobile = typeof window !== "undefined" && window.matchMedia("(max-width: 760px)").matches;
+  const mobile = typeof window !== "undefined" && window.matchMedia("(max-width: 860px), (pointer: coarse)").matches;
 
   useEffect(() => {
     const updateVisibility = () => setPageVisible(document.visibilityState === "visible");
@@ -173,7 +173,7 @@ export default function ParticleField() {
         dpr={mobile ? 1 : [1, 1.35]}
         camera={{ position: [0, 0, 18], fov: 58, near: 0.1, far: 80 }}
         gl={{ alpha: true, antialias: false, powerPreference: "low-power" }}
-        frameloop={pageVisible ? "always" : "never"}
+        frameloop={mobile ? "demand" : pageVisible ? "always" : "never"}
       >
         <ParticleCloud theme={theme} />
       </Canvas>
