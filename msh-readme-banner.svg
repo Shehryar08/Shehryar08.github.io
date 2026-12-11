@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="460" viewBox="0 0 1600 460" role="img" aria-labelledby="title desc">
+  <title id="title">MSH — Mian Shehryar Hassan</title>
+  <desc id="desc">Obsidian and sage editorial banner for a personal computer science portfolio.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0c1411"/>
+      <stop offset="1" stop-color="#111d17"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#83c9a7" stop-opacity=".35"/>
+      <stop offset=".55" stop-color="#83c9a7"/>
+      <stop offset="1" stop-color="#83c9a7" stop-opacity=".15"/>
+    </linearGradient>
+    <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse">
+      <path d="M42 0H0V42" fill="none" stroke="#83c9a7" stroke-opacity=".075" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glow" cx="82%" cy="48%" r="58%">
+      <stop offset="0" stop-color="#83c9a7" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#83c9a7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="460" rx="18" fill="url(#bg)"/>
+  <rect width="1600" height="460" rx="18" fill="url(#grid)"/>
+  <rect width="1600" height="460" rx="18" fill="url(#glow)"/>
+  <path d="M72 74H1528" stroke="#83c9a7" stroke-opacity=".35"/>
+  <path d="M72 386H1528" stroke="#83c9a7" stroke-opacity=".35"/>
+  <text x="82" y="58" fill="#9eb9a8" font-family="Arial, Helvetica, sans-serif" font-size="17" letter-spacing="5">PERSONAL PORTFOLIO</text>
+  <text x="1518" y="58" text-anchor="end" fill="#83c9a7" font-family="Arial, Helvetica, sans-serif" font-size="17" letter-spacing="4">COMPUTER SCIENCE / 01</text>
+  <text x="82" y="210" fill="#83c9a7" font-family="Arial, Helvetica, sans-serif" font-size="116" font-weight="700" letter-spacing="-7">MSH<tspan fill="#e9f0e9">.</tspan></text>
+  <text x="88" y="267" fill="#edf2ed" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="600" letter-spacing="1">MIAN SHEHRYAR HASSAN</text>
+  <text x="88" y="322" fill="#83c9a7" font-family="Arial, Helvetica, sans-serif" font-size="22" letter-spacing="3">INDEPENDENT THINKING. INTENTIONAL BUILDING.</text>
+  <text x="1518" y="198" text-anchor="end" fill="#d5e0d8" font-family="Arial, Helvetica, sans-serif" font-size="18" letter-spacing="4">SOFTWARE</text>
+  <text x="1518" y="236" text-anchor="end" fill="#d5e0d8" font-family="Arial, Helvetica, sans-serif" font-size="18" letter-spacing="4">SYSTEMS</text>
+  <text x="1518" y="274" text-anchor="end" fill="#d5e0d8" font-family="Arial, Helvetica, sans-serif" font-size="18" letter-spacing="4">QUALITY</text>
+  <path d="M1160 310H1518" stroke="url(#accent)" stroke-width="2"/>
+  <circle cx="1150" cy="310" r="4" fill="#83c9a7"/>
+  <text x="82" y="424" fill="#9eb9a8" font-family="Arial, Helvetica, sans-serif" font-size="15" letter-spacing="3">UNIVERSITY OF TRENTO</text>
+  <text x="1518" y="424" text-anchor="end" fill="#9eb9a8" font-family="Arial, Helvetica, sans-serif" font-size="15" letter-spacing="3">TRENTO, ITALY</text>
+</svg>
