@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
@@ -30,7 +30,8 @@ function ParticleCloud({ theme }: { theme: "light" | "dark" }) {
   );
 
   const geometry = useMemo(() => {
-    const count = 1450;
+    const mobile = typeof window !== "undefined" && window.matchMedia("(max-width: 760px)").matches;
+    const count = mobile ? 420 : 1450;
     const positions = new Float32Array(count * 3);
     const sizes = new Float32Array(count);
     const phases = new Float32Array(count);
@@ -156,14 +157,23 @@ function ParticleCloud({ theme }: { theme: "light" | "dark" }) {
 
 export default function ParticleField() {
   const theme = useSyncExternalStore(subscribeToTheme, getThemeSnapshot, getServerThemeSnapshot);
+  const [pageVisible, setPageVisible] = useState(true);
+  const mobile = typeof window !== "undefined" && window.matchMedia("(max-width: 760px)").matches;
+
+  useEffect(() => {
+    const updateVisibility = () => setPageVisible(document.visibilityState === "visible");
+    updateVisibility();
+    document.addEventListener("visibilitychange", updateVisibility);
+    return () => document.removeEventListener("visibilitychange", updateVisibility);
+  }, []);
 
   return (
     <div className={`particle-field particle-field-${theme}`} aria-hidden="true">
       <Canvas
-        dpr={[1, 1.35]}
+        dpr={mobile ? 1 : [1, 1.35]}
         camera={{ position: [0, 0, 18], fov: 58, near: 0.1, far: 80 }}
         gl={{ alpha: true, antialias: false, powerPreference: "low-power" }}
-        frameloop="always"
+        frameloop={pageVisible ? "always" : "never"}
       >
         <ParticleCloud theme={theme} />
       </Canvas>

@@ -260,9 +260,68 @@ export default function Portfolio() {
 
   const closeMenu = () => setMenuOpen(false);
 
+  const scrollToSection = (event: { preventDefault: () => void }, sectionId: string) => {
+    event.preventDefault();
+    const target = document.getElementById(sectionId);
+    if (!target) return;
+
+    const destination = Math.max(0, target.getBoundingClientRect().top + window.scrollY - 92);
+    const start = window.scrollY;
+    const distance = destination - start;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || Math.abs(distance) < 3) {
+      window.scrollTo(0, destination);
+      return;
+    }
+
+    const duration = Math.min(680, Math.max(420, Math.abs(distance) * 0.42));
+    let startedAt: number | undefined;
+    const animateScroll = (now: number) => {
+      if (startedAt === undefined) startedAt = now;
+      const progress = Math.min(1, (now - startedAt) / duration);
+      const eased = 1 - Math.pow(1 - progress, 4);
+      window.scrollTo(0, start + distance * eased);
+      if (progress < 1) window.requestAnimationFrame(animateScroll);
+    };
+    window.requestAnimationFrame(animateScroll);
+  };
+
+  useEffect(() => {
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!finePointer.matches || reducedMotion.matches) return;
+
+    let frame = 0;
+    let pointerX = 0;
+    let pointerY = 0;
+
+    const moveGlow = (event: PointerEvent) => {
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+      if (frame) return;
+
+      frame = window.requestAnimationFrame(() => {
+        document.documentElement.style.setProperty("--cursor-x", `${pointerX}px`);
+        document.documentElement.style.setProperty("--cursor-y", `${pointerY}px`);
+        document.documentElement.classList.add("cursor-glow-active");
+        frame = 0;
+      });
+    };
+
+    window.addEventListener("pointermove", moveGlow, { passive: true });
+    return () => {
+      window.removeEventListener("pointermove", moveGlow);
+      if (frame) window.cancelAnimationFrame(frame);
+      document.documentElement.classList.remove("cursor-glow-active");
+      document.documentElement.style.removeProperty("--cursor-x");
+      document.documentElement.style.removeProperty("--cursor-y");
+    };
+  }, []);
+
   return (
     <main id="top" className={`portfolio-shell${showIntro ? " has-intro" : ""}${introExiting ? " intro-revealing" : ""}`}>
       <ParticleField />
+      <div className="cursor-glow" aria-hidden="true" />
 
       {showIntro && (
         <section
@@ -289,7 +348,7 @@ export default function Portfolio() {
                 disabled={typedName !== introName || introExiting}
               >
                 <span>ENTER</span>
-                <span className="intro-enter-arrow" aria-hidden="true">↗</span>
+
               </button>
             </div>
             <div className="intro-portrait" aria-hidden="true">
@@ -316,7 +375,7 @@ export default function Portfolio() {
         </a>
         <nav id="main-navigation" className={menuOpen ? "navigation is-open" : "navigation"} aria-label="Main navigation">
           {navItems.map((item) => (
-            <a key={item.href} href={item.href} onClick={closeMenu}
+            <a key={item.href} href={item.href} onClick={(event) => { closeMenu(); scrollToSection(event, item.href.slice(1)); }}
               className={activeSection === item.href.slice(1) ? "is-active" : undefined}
               aria-current={activeSection === item.href.slice(1) ? "location" : undefined}>
               {item.label}
@@ -345,6 +404,7 @@ export default function Portfolio() {
           {navItems.map((item, index) => (
             <a key={item.href} href={item.href}
               className={activeSection === item.href.slice(1) ? "is-active" : undefined}
+              onClick={(event) => scrollToSection(event, item.href.slice(1))}
               aria-label={`Go to ${item.label}`}
               aria-current={activeSection === item.href.slice(1) ? "location" : undefined}>
               <span className="section-rail-number">0{index + 1}</span>
@@ -363,7 +423,7 @@ export default function Portfolio() {
             <p className="obsidian-lede">I build software with structure, curiosity and intent.</p>
             <p className="obsidian-support">Computer Science student at the University of Trento, exploring software development, dependable systems and the details that make digital experiences work.</p>
             <div className="obsidian-actions">
-              <a className="obsidian-button obsidian-button-primary" href="#work">Explore selected work <span aria-hidden="true">↗</span></a>
+              <a className="obsidian-button obsidian-button-primary" href="#work" onClick={(event) => scrollToSection(event, "work")}>Explore selected work </a>
               <a className="obsidian-button obsidian-button-quiet" href="/Mian_Shehryar_Hassan_CV.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
             </div>
             <div className="obsidian-meta">
@@ -393,7 +453,7 @@ export default function Portfolio() {
         </div>
         <div className="hero-bottomline">
           <span>INDEPENDENT THINKING. INTENTIONAL BUILDING.</span>
-          <a href="#work">SCROLL TO EXPLORE <b aria-hidden="true">↓</b></a>
+          <a href="#work" onClick={(event) => scrollToSection(event, "work")}>SCROLL TO EXPLORE <b aria-hidden="true">↓</b></a>
         </div>
       </section>
 
@@ -411,7 +471,7 @@ export default function Portfolio() {
             <img src="/assets/ordanis-mark.svg" alt="Ordanis project mark" width={104} height={104} loading="lazy" decoding="async" />
             <div className="project-identity-bottom">
               <p>Quality Engineering and Release Contributor</p>
-              <a href="https://nomaanmunshi.github.io/ordanis/" target="_blank" rel="noreferrer">Visit live project <span aria-hidden="true">↗</span></a>
+              <a href="https://nomaanmunshi.github.io/ordanis/" target="_blank" rel="noreferrer">Visit live project </a>
             </div>
           </div>
           <div className="project-detail">
@@ -480,7 +540,7 @@ export default function Portfolio() {
         <div className="learning-strip">
           <span className="learning-status">In progress</span>
           <div><span className="learning-label">ALGORITHMS / DATA STRUCTURES</span><strong>Heap Sort</strong><p>Implementing and testing the algorithm as part of ongoing data structures and algorithms practice.</p></div>
-          <span className="learning-arrow" aria-hidden="true">↗</span>
+
         </div>
       </section>
 
@@ -566,9 +626,18 @@ export default function Portfolio() {
           <p>Open to discussing software development, quality engineering, networking and early-career opportunities.</p>
         </div>
         <div className="contact-actions">
-          <a className="contact-primary" href="mailto:hassanshehryar38@yahoo.com">Email me <span aria-hidden="true">↗</span></a>
-          <a href="https://github.com/Shehryar08" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-          <a href="https://www.linkedin.com/in/mian-shehryar-hassan-60477a207/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a className="contact-primary" href="mailto:hassanshehryar38@yahoo.com">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5h17v13h-17z" /><path d="m4 6 8 7 8-7" /></svg>
+            <span>Start a conversation</span>
+          </a>
+          <div className="contact-socials" aria-label="Social profiles">
+            <a className="contact-social-link" href="https://github.com/Shehryar08" target="_blank" rel="noreferrer" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.75.5 12.22c0 5.18 3.3 9.57 7.87 11.12.58.11.79-.26.79-.57v-2.02c-3.2.71-3.88-1.38-3.88-1.38-.53-1.36-1.28-1.72-1.28-1.72-1.05-.73.08-.72.08-.72 1.16.08 1.77 1.22 1.77 1.22 1.03 1.8 2.7 1.28 3.36.98.1-.76.4-1.28.73-1.57-2.55-.3-5.24-1.3-5.24-5.8 0-1.28.45-2.33 1.2-3.15-.12-.3-.52-1.5.11-3.12 0 0 .98-.32 3.2 1.2a10.9 10.9 0 0 1 5.82 0c2.22-1.52 3.2-1.2 3.2-1.2.63 1.62.23 2.82.11 3.12.75.82 1.2 1.87 1.2 3.15 0 4.52-2.7 5.5-5.27 5.8.41.36.78 1.06.78 2.14v3.18c0 .31.21.69.8.57 4.56-1.55 7.85-5.94 7.85-11.12C23.5 5.75 18.35.5 12 .5Z" /></svg>
+            </a>
+            <a className="contact-social-link" href="https://www.linkedin.com/in/mian-shehryar-hassan-60477a207/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.35V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286ZM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124ZM7.114 20.452H3.56V9h3.554v11.452ZM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003Z" /></svg>
+            </a>
+          </div>
         </div>
       </section>
 

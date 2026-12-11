@@ -4,6 +4,7 @@ import { Text } from "@react-three/drei";
 import { Canvas, useFrame, type ThreeEvent } from "@react-three/fiber";
 import {
   Suspense,
+  useEffect,
   useMemo,
   useRef,
   useState,
@@ -431,16 +432,32 @@ export default function HeroScene() {
     getReducedMotionSnapshot,
     getReducedMotionServerSnapshot,
   );
+  const [isVisible, setIsVisible] = useState(false);
+  const sceneRef = useRef<HTMLDivElement>(null);
+  const mobile = typeof window !== "undefined" && window.matchMedia("(max-width: 760px)").matches;
+
+  useEffect(() => {
+    const element = sceneRef.current;
+    if (!element) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsVisible(entry.isIntersecting),
+      { rootMargin: "140px 0px" },
+    );
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <div
+      ref={sceneRef}
       className="hero-scene"
       aria-label="Interactive 3D orbital composition with a draggable holographic identity card"
     >
       <div className="hero-scene-glow" aria-hidden="true" />
 
       <Canvas
-        dpr={[1, 1.5]}
+        frameloop={isVisible ? "always" : "never"}
+        dpr={mobile ? 1 : [1, 1.35]}
         camera={{ position: [0, 0, 5.2], fov: 42 }}
         gl={{ alpha: true, antialias: true, powerPreference: "low-power" }}
         fallback={<div className="hero-scene-fallback">SYSTEMS / IN MOTION</div>}
