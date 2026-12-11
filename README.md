@@ -1,3 +1,8 @@
+<div align="center">
+  <img src="assets/msh-readme-banner.svg" width="100%" alt="MSH — Mian Shehryar Hassan Portfolio" />
+</div>
+
+<br/>
  <div align="center">
 
 # MSH<span style="color:#83c9a7">.</span>
