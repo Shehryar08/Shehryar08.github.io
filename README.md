@@ -16,8 +16,6 @@
 
 [GitHub](https://github.com/Shehryar08) · [LinkedIn](https://www.linkedin.com/in/mian-shehryar-hassan-60477a207/)
 
-</div>
-
 ---
 
 ## 01 / ABOUT
@@ -26,7 +24,7 @@ I'm Mian Shehryar Hassan, a Computer Science student at the University of Trento
 
 I enjoy understanding how software works, building structured applications and exploring the engineering principles behind reliable systems.
 
-This repository contains the source code of my personal portfolio — a curated overview of my academic journey, selected contributions, projects and international collaboration.
+This repository contains the source code of my personal portfolio a curated overview of my academic journey, selected contributions, projects and international collaboration.
 
 ## 02 / SELECTED WORK
 
