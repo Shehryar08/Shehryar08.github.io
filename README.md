@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="public\assetsmsh-readme-banner.svg" width="100%" alt="MSH — Mian Shehryar Hassan Portfolio" />
+  <img src="assets/msh-readme-banner.svg" width="100%" alt="MSH — Mian Shehryar Hassan Portfolio" />
 </div>
 
 <br/>
